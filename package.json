@@ -1,0 +1,10 @@
+{
+  "name": "immersacare-website-mockup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern static website mockup for ImmersaCare.",
+  "scripts": {
+    "preview": "python3 -m http.server 4173",
+    "check": "python3 scripts/check_site.py"
+  }
+}
