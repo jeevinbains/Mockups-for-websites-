@@ -1208,6 +1208,390 @@ blockquote {
   font-weight: 900;
 }
 
+.ranker-body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(102, 182, 208, 0.24), transparent 30%),
+    radial-gradient(circle at 92% 10%, rgba(224, 108, 123, 0.18), transparent 30%),
+    var(--mist);
+}
+
+.ranker-hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(232, 246, 249, 0.86));
+  overflow: hidden;
+  position: relative;
+}
+
+.ranker-hero::after {
+  background-image:
+    linear-gradient(rgba(102, 182, 208, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 182, 208, 0.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 80%);
+  position: absolute;
+  z-index: 0;
+}
+
+.ranker-hero-grid {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.55fr);
+  position: relative;
+  z-index: 1;
+}
+
+.ranker-summary-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.summary-kicker {
+  color: var(--coral-dark);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.ranker-summary-card ol {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+}
+
+.ranker-summary-card li {
+  background: linear-gradient(135deg, var(--teal-soft), var(--coral-soft));
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.ranker-summary-card strong,
+.ranker-summary-card span {
+  display: block;
+}
+
+.ranker-summary-card li span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.standards-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.standard-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 30px rgba(38, 58, 62, 0.06);
+  padding: 1.25rem;
+}
+
+.standard-card span {
+  color: var(--coral-dark);
+  font-weight: 900;
+}
+
+.standard-card p {
+  margin-bottom: 0;
+}
+
+.photo-ranker-panel {
+  background: var(--white);
+}
+
+.ranker-workspace {
+  background: linear-gradient(135deg, #ffffff, #f6fcfd);
+  border: 1px solid var(--line);
+  border-radius: 38px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(280px, 0.46fr) minmax(0, 0.74fr);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.upload-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.drop-zone {
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(224, 108, 123, 0.14), transparent 26%),
+    var(--mist);
+  border: 2px dashed rgba(102, 182, 208, 0.55);
+  border-radius: 28px;
+  cursor: pointer;
+  display: grid;
+  min-height: 300px;
+  padding: 1.5rem;
+  place-items: center;
+  text-align: center;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.drop-zone:hover,
+.drop-zone.is-dragging {
+  background: var(--teal-soft);
+  border-color: var(--teal-deep);
+  transform: translateY(-2px);
+}
+
+.drop-zone input {
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.drop-icon {
+  align-items: center;
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  border-radius: 26px;
+  color: var(--white);
+  display: inline-flex;
+  font-size: 2.4rem;
+  font-weight: 800;
+  height: 78px;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 1rem;
+  width: 78px;
+}
+
+.drop-zone strong,
+.drop-zone small {
+  display: block;
+}
+
+.drop-zone small {
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
+.ranker-controls {
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+}
+
+.ranker-controls label {
+  font-weight: 800;
+}
+
+.ranker-controls select {
+  background: var(--teal-soft);
+  border: 1px solid rgba(102, 182, 208, 0.5);
+  border-radius: 999px;
+  color: var(--teal-deep);
+  font-weight: 800;
+  padding: 0.58rem 0.8rem;
+}
+
+.criteria-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.criteria-list span {
+  background: var(--coral-soft);
+  border-radius: 999px;
+  color: var(--coral-dark);
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 0.45rem 0.7rem;
+}
+
+.ranker-results {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  min-height: 520px;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.results-empty {
+  align-items: center;
+  display: grid;
+  min-height: 460px;
+  place-items: center;
+  text-align: center;
+}
+
+.results-empty p {
+  max-width: 430px;
+}
+
+.results-summary {
+  background: linear-gradient(135deg, var(--teal-soft), var(--coral-soft));
+  border-radius: 22px;
+  margin-bottom: 16px;
+  padding: 1rem;
+}
+
+.results-summary strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+.results-summary span {
+  color: var(--muted);
+}
+
+.ranked-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.rank-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 12px 30px rgba(38, 58, 62, 0.06);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(150px, 0.34fr) minmax(0, 0.66fr);
+  overflow: hidden;
+  padding: 12px;
+}
+
+.rank-card.is-top-choice {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, var(--coral), var(--teal)) border-box;
+  border: 2px solid transparent;
+}
+
+.rank-photo {
+  background: var(--mist);
+  border-radius: 18px;
+  min-height: 170px;
+  overflow: hidden;
+  position: relative;
+}
+
+.rank-photo img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.rank-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  color: var(--teal-deep);
+  font-size: 0.82rem;
+  font-weight: 900;
+  left: 10px;
+  padding: 0.4rem 0.68rem;
+  position: absolute;
+  top: 10px;
+}
+
+.rank-content {
+  padding: 0.3rem 0.4rem 0.4rem 0;
+}
+
+.rank-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.rank-header h3 {
+  margin-bottom: 0.25rem;
+}
+
+.score-pill {
+  align-items: center;
+  background: var(--teal-soft);
+  border-radius: 999px;
+  color: var(--teal-deep);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-weight: 900;
+  justify-content: center;
+  min-width: 76px;
+  padding: 0.5rem 0.7rem;
+}
+
+.score-bars {
+  display: grid;
+  gap: 8px;
+  margin: 1rem 0;
+}
+
+.score-bar {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 112px 1fr 42px;
+  align-items: center;
+}
+
+.score-bar span {
+  color: #40595e;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.bar-track {
+  background: var(--teal-soft);
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  border-radius: inherit;
+  height: 100%;
+}
+
+.rank-notes {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rank-notes div {
+  background: var(--mist);
+  border-radius: 16px;
+  padding: 0.78rem;
+}
+
+.rank-notes strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+
+.rank-notes p {
+  font-size: 0.86rem;
+  margin-bottom: 0;
+}
+
 @media (max-width: 1020px) {
   .nav-links,
   .nav-cta {
@@ -1245,7 +1629,9 @@ blockquote {
   .program-grid,
   .founder-grid,
   .split-heading,
-  .board-grid {
+  .board-grid,
+  .ranker-hero-grid,
+  .ranker-workspace {
     grid-template-columns: 1fr;
   }
 
@@ -1265,7 +1651,8 @@ blockquote {
 
   .focus-grid,
   .method-grid,
-  .rationale-grid {
+  .rationale-grid,
+  .standards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1350,9 +1737,18 @@ blockquote {
   .method-grid,
   .plans-grid,
   .rationale-grid,
+  .standards-grid,
   .footer-grid,
-  .testimonial-slider {
+  .testimonial-slider,
+  .rank-card,
+  .rank-notes {
     grid-template-columns: 1fr;
+  }
+
+  .ranker-controls,
+  .rank-header {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .slider-btn {

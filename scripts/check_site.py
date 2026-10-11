@@ -3,10 +3,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "mockup.html"]
+PAGES = ["index.html", "mockup.html", "photo-ranker.html"]
 ASSETS = [
     "styles.css",
     "script.js",
+    "photo-ranker.js",
     "assets/logo.png",
     "assets/hero.webp",
     "assets/founder.webp",

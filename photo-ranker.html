@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AI content editor tool that ranks listing photos by objective photography standards and returns the best three options."
+    />
+    <title>AI Content Editor | Listing Photo Ranker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="ranker-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="ImmersaCare home">
+          <img src="assets/logo.png" alt="ImmersaCare" />
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" id="site-menu">
+          <a href="index.html#method">Method</a>
+          <a href="index.html#plans">Plans</a>
+          <a href="photo-ranker.html" aria-current="page">Photo ranker</a>
+          <a href="mockup.html">Mockup</a>
+        </div>
+        <a class="nav-cta" href="#ranker">Rank photos</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="ranker-hero section-pad">
+        <div class="shell ranker-hero-grid">
+          <div class="reveal">
+            <p class="eyebrow">AI content editor</p>
+            <h1>Pick the strongest listing photos with objective ranking.</h1>
+            <p class="hero-lede">
+              Upload listing photos and the editor will score each image using practical
+              photography standards, then return the best three options ranked first,
+              second, and third by default.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#ranker">Upload photos</a>
+              <a class="button button-ghost" href="#standards">View scoring standards</a>
+            </div>
+          </div>
+          <aside class="ranker-summary-card reveal" aria-label="Default ranking behavior">
+            <span class="summary-kicker">Default output</span>
+            <ol>
+              <li><strong>1st choice</strong><span>Best overall listing image</span></li>
+              <li><strong>2nd choice</strong><span>Strong backup option</span></li>
+              <li><strong>3rd choice</strong><span>Usable alternate angle</span></li>
+            </ol>
+            <p>
+              Scores combine exposure, lighting, sharpness, noise, angle, symmetry,
+              composition, shadow control, and listing-readiness.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-pad compact" id="standards" aria-labelledby="standards-title">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Objective standards</p>
+            <h2 id="standards-title">How the editor judges good photos.</h2>
+            <p>
+              Each photo is evaluated against measurable image qualities and repeatable
+              listing-photo criteria, not personal taste.
+            </p>
+          </div>
+          <div class="standards-grid">
+            <article class="standard-card reveal">
+              <span>01</span>
+              <h3>Lighting + exposure</h3>
+              <p>Rewards bright, evenly lit photos and penalizes overexposed or underexposed images.</p>
+            </article>
+            <article class="standard-card reveal">
+              <span>02</span>
+              <h3>Sharpness + noise</h3>
+              <p>Favors crisp detail and lowers scores for blur, grain, and compression noise.</p>
+            </article>
+            <article class="standard-card reveal">
+              <span>03</span>
+              <h3>Angle + symmetry</h3>
+              <p>Looks for level framing, balanced left/right structure, and clean perspective.</p>
+            </article>
+            <article class="standard-card reveal">
+              <span>04</span>
+              <h3>Composition</h3>
+              <p>Checks subject placement, useful whitespace, edge distractions, and visual balance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad photo-ranker-panel" id="ranker" aria-labelledby="ranker-title">
+        <div class="shell">
+          <div class="split-heading reveal">
+            <div>
+              <p class="eyebrow">Filter top 3</p>
+              <h2 id="ranker-title">Upload photos and get the best listing options.</h2>
+            </div>
+            <p>
+              The ranking runs in your browser. It reviews objective visual quality,
+              explains the score, and automatically surfaces the top three.
+            </p>
+          </div>
+
+          <div class="ranker-workspace reveal" data-photo-ranker>
+            <div class="upload-panel">
+              <label class="drop-zone" for="photo-input" data-drop-zone>
+                <input
+                  id="photo-input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple
+                  data-photo-input
+                />
+                <span class="drop-icon">+</span>
+                <strong>Drop listing photos here or browse files</strong>
+                <small>Upload at least 3 photos for a complete top-three ranking.</small>
+              </label>
+
+              <div class="ranker-controls">
+                <label for="top-count">Default result count</label>
+                <select id="top-count" data-top-count>
+                  <option value="3" selected>Best 3 photos</option>
+                  <option value="5">Best 5 photos</option>
+                  <option value="all">Rank all photos</option>
+                </select>
+              </div>
+
+              <div class="criteria-list" aria-label="Scoring criteria">
+                <span>Exposure</span>
+                <span>Lighting</span>
+                <span>Shadows</span>
+                <span>Sharpness</span>
+                <span>Noise</span>
+                <span>Symmetry</span>
+                <span>Angle</span>
+                <span>Composition</span>
+              </div>
+            </div>
+
+            <div class="ranker-results">
+              <div class="results-empty" data-empty-state>
+                <h3>No photos ranked yet</h3>
+                <p>
+                  Add listing photos to see the top three choices with objective strengths
+                  and improvement notes.
+                </p>
+              </div>
+              <div class="results-summary" data-results-summary hidden></div>
+              <div class="ranked-grid" data-ranked-grid></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="photo-ranker.js"></script>
+  </body>
+</html>
